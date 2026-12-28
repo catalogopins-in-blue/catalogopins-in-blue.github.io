@@ -488,8 +488,8 @@ function validar(){
   let primero=null;
   const R={email:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)||"Escribe un email válido.",
     telefono:v=>{const n=v.replace(/\D/g,"").length;return(n>=8&&n<=12)||"Escribe un teléfono válido."},
-    rut:v=>rutOk(v)||"El RUT no es válido. Revísalo, por ejemplo 12.345.678-5."};
-  if(envio.m=="starken"&&!envio.sub){$("m_sub").textContent="Elige si es a domicilio o a sucursal.";primero="sub"}
+rut:v=>/^[0-9]{7,8}[0-9K]$/.test(String(v||"").replace(/[.\-\s]/g,"").toUpperCase())||"Revisa el RUT (ej: 5.455.654-3 o 12.345.678-9)."};
+           if(envio.m=="starken"&&!envio.sub){$("m_sub").textContent="Elige si es a domicilio o a sucursal.";primero="sub"}
   camposEnvio().forEach(k=>{
     const v=(dat[k]||"").trim(),w=$("w_"+k),r=v?(R[k]?R[k](v):true):"Este dato es obligatorio.";
     w.classList.toggle("err",r!==true);w.querySelector(".msg").textContent=r===true?"":r;
